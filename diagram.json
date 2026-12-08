@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 276.3,
+      "left": 188.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -115, "left": 201.6, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -33.6,
+      "left": 460.25,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 137.54,
+      "left": 393.83,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -51.6,
+      "left": 301.4,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    [ "dht1:VCC", "uno:5V", "red", [ "v-28.8", "h-86.4", "v-38.4" ] ],
+    [ "dht1:GND", "uno:GND.2", "black", [ "v-9.6", "h-48" ] ],
+    [ "relay1:IN", "uno:7", "green", [ "h0" ] ],
+    [ "relay1:VCC", "uno:5V", "red", [ "h-249.6", "v307.2", "h192" ] ],
+    [ "relay1:GND", "uno:GND.1", "black", [ "h0" ] ],
+    [ "uno:5V", "relay1:COM", "red", [ "v29.3", "h195.2", "v-278.4" ] ],
+    [ "oled1:VCC", "uno:5V", "red", [ "v0", "h-182.25" ] ],
+    [ "oled1:GND", "uno:GND.3", "black", [ "v-19.2", "h-182.4" ] ],
+    [ "oled1:SCL", "uno:A5", "green", [ "v-28.8", "h0.3", "v-9.6", "h-124.8" ] ],
+    [ "oled1:SDA", "uno:A4", "green", [ "v-28.8", "h0.07" ] ],
+    [ "dht1:SDA", "uno:2", "green", [ "v-115.2", "h57.5", "v-182.4", "h-57.6" ] ],
+    [ "led1:C", "uno:GND.1", "green", [ "v0", "h-162.8" ] ],
+    [ "r1:2", "led1:A", "green", [ "h0" ] ],
+    [ "relay1:NC", "r1:1", "green", [ "v-1.2", "h164.4" ] ]
+  ],
+  "dependencies": {}
+}
